@@ -1,120 +1,254 @@
 version: 2
 updates:
-  # legacy
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: docker
+    directory: /
+    target-branch: main
     schedule:
-      interval: "daily"
-    target-branch: "legacy"
-  - package-ecosystem: "docker"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      docker-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker-compose
+    directory: /
+    target-branch: main
     schedule:
-      interval: "daily"
-    target-branch: "legacy"
-  - package-ecosystem: "docker-compose"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      compose-all:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: main
     schedule:
-      interval: "daily"
-    target-branch: "legacy"
-
-  # main
-  - package-ecosystem: "github-actions"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      github-actions-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    directory: /
+    target-branch: amd
     schedule:
-      interval: "daily"
-    target-branch: "main"
-  - package-ecosystem: "docker"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      docker-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker-compose
+    directory: /
+    target-branch: amd
     schedule:
-      interval: "daily"
-    target-branch: "main"
-  - package-ecosystem: "docker-compose"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      compose-all:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: amd
     schedule:
-      interval: "daily"
-    target-branch: "main"
-
-  # beta
-  - package-ecosystem: "github-actions"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      github-actions-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    directory: /
+    target-branch: beta
     schedule:
-      interval: "daily"
-    target-branch: "beta"
-  - package-ecosystem: "docker"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      docker-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker-compose
+    directory: /
+    target-branch: beta
     schedule:
-      interval: "daily"
-    target-branch: "beta"
-  - package-ecosystem: "docker-compose"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      compose-all:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: beta
     schedule:
-      interval: "daily"
-    target-branch: "beta"
-
-  # gpu
-  - package-ecosystem: "github-actions"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      github-actions-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    directory: /
+    target-branch: gpu
     schedule:
-      interval: "daily"
-    target-branch: "gpu"
-  - package-ecosystem: "docker"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      docker-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker-compose
+    directory: /
+    target-branch: gpu
     schedule:
-      interval: "daily"
-    target-branch: "gpu"
-  - package-ecosystem: "docker-compose"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      compose-all:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: gpu
     schedule:
-      interval: "daily"
-    target-branch: "gpu"
-
-  # nvidia
-  - package-ecosystem: "github-actions"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      github-actions-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    directory: /
+    target-branch: intel
     schedule:
-      interval: "daily"
-    target-branch: "nvidia"
-  - package-ecosystem: "docker"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      docker-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker-compose
+    directory: /
+    target-branch: intel
     schedule:
-      interval: "daily"
-    target-branch: "nvidia"
-  - package-ecosystem: "docker-compose"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      compose-all:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: intel
     schedule:
-      interval: "daily"
-    target-branch: "nvidia"
-
-  # amd
-  - package-ecosystem: "github-actions"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      github-actions-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    directory: /
+    target-branch: legacy
     schedule:
-      interval: "daily"
-    target-branch: "amd"
-  - package-ecosystem: "docker"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      docker-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker-compose
+    directory: /
+    target-branch: legacy
     schedule:
-      interval: "daily"
-    target-branch: "amd"
-  - package-ecosystem: "docker-compose"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      compose-all:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: legacy
     schedule:
-      interval: "daily"
-    target-branch: "amd"
-
-  # intel
-  - package-ecosystem: "github-actions"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      github-actions-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    directory: /
+    target-branch: nvidia
     schedule:
-      interval: "daily"
-    target-branch: "intel"
-  - package-ecosystem: "docker"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      docker-all:
+        patterns:
+          - "*"
+  - package-ecosystem: docker-compose
+    directory: /
+    target-branch: nvidia
     schedule:
-      interval: "daily"
-    target-branch: "intel"
-  - package-ecosystem: "docker-compose"
-    directory: "/"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      compose-all:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: nvidia
     schedule:
-      interval: "daily"
-    target-branch: "intel"
+      interval: daily
+    cooldown:
+      default-days: 0
+    open-pull-requests-limit: 10
+    groups:
+      github-actions-all:
+        patterns:
+          - "*"
