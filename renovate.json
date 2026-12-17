@@ -23,6 +23,20 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["alexanderwagnerdev/ubuntu"],
       "allowedVersions": "/^24\\.04/"
+    },
+    {
+      "description": "Branch beta follows the beta channel of the obs image",
+      "matchBaseBranches": ["beta"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["alexanderwagnerdev/obs"],
+      "allowedVersions": "/^beta$/"
+    },
+    {
+      "description": "Branch legacy follows the legacy channel of the obs image",
+      "matchBaseBranches": ["legacy"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["alexanderwagnerdev/obs"],
+      "allowedVersions": "/^legacy$/"
     }
   ]
 }
