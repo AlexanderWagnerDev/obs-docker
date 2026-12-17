@@ -15,5 +15,14 @@
     "/^maintenance\\//",
     "/^stable\\//",
     "/^feature\\//"
+  ],
+  "packageRules": [
+    {
+      "description": "Branch legacy builds against Ubuntu 24.04 - never migrate it to another Ubuntu release",
+      "matchBaseBranches": ["legacy"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["alexanderwagnerdev/ubuntu"],
+      "allowedVersions": "/^24\\.04/"
+    }
   ]
 }
