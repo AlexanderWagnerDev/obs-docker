@@ -1,1 +1,41 @@
-{   "$schema": "https://docs.renovatebot.com/renovate-schema.json",   "extends": [     "github>OpenRTMP/.github:renovate-preset"   ] }
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>OpenRTMP/.github:renovate-preset"
+  ],
+  "baseBranchPatterns": [
+    "$default",
+    "amd",
+    "beta",
+    "gpu",
+    "intel",
+    "legacy",
+    "nvidia"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Pinned rumdl binary version in the selected branch",
+      "managerFilePatterns": [
+        "/^\\.github\\/markdown-tools\\/rumdl-version\\.txt$/"
+      ],
+      "matchStrings": [
+        "(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "rvben/rumdl",
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Keep the rumdl installer action and native binary version together",
+      "matchPackageNames": [
+        "rvben/rumdl"
+      ],
+      "groupName": "rumdl",
+      "automerge": false
+    }
+  ]
+}

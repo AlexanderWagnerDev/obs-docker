@@ -118,3 +118,8 @@ updates:
     schedule:
       interval: "daily"
     target-branch: "intel"
+  - package-ecosystem: npm
+    directory: /.github/markdown-tools
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 0
