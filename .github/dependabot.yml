@@ -30,3 +30,8 @@ updates:
     schedule:
       interval: "daily"
     target-branch: "beta"
+  - package-ecosystem: npm
+    directory: /.github/markdown-tools
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 0
